@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: linear-gradient(135deg, #f9d5ec, #d5b7f9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            width: 300px;
+            text-align: center;
+        }
+        h2 {
+            color: #8e44ad;
+            margin-bottom: 20px;
+            font-family: Lucida Calligraphy;
+            font-size: 2em;
+        }
+        input {
+            display: block;
+            width: 90%;
+            padding: 10px;
+            border: 2px solid #e4b7f0;
+            border-radius: 8px;
+            font-size: 1em;
+            outline: none;
+        }
+        input:focus {
+            border-color: #c77dff;
+        }
+        button {
+            background: #f78fb3;
+            border: none;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #f368e0;
+        }
+        #result {
+            margin-top: 17px;
+            font-size: 1em;
+            color: #6c3483;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>BMI Calculator</h2>
+        <input type="number" id="weight" placeholder="Enter your weight (kg)" required><br><br>
+        <input type="number" id="height" placeholder="Enter your height (m)" required><br><br>
+        <button onclick="calculateBMI()">Calculate</button><br><br>
+        <p id="result"></p>
+    </div>
+    <script>
+        function calculateBMI() {
+            let weight = document.getElementById("weight").value;
+            let height = document.getElementById("height").value;
+            
+            if(weight> 0 && height> 0) {
+                let BMI = weight / (height * height);
+                let Classification = "";
+                if (BMI < 18.5) Classification = "Underweight";
+                else if (BMI <= 24.9) Classification = "Normal weight";
+                else if (BMI <= 29.9) Classification = "Overweight";
+                else if (BMI <= 34.9) Classification = "Obese 1st class";
+                else if (BMI <= 39.9) Classification = "Obese 2nd class";
+                else Classification = "Obese 3rd class";
+                document.getElementById("result").innerHTML = "BMI: " + (Math.round(BMI * 100) / 100) + " - " + Classification;
+            } else 
+                alert("Please enter valid values!");
+        }
+    </script>
+</body>
+</html>
